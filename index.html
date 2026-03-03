@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <title>FOLLENSHAID TEAM</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            position: fixed;
+        }
+
+        /* Background Image */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://sun9-60.userapi.com/s/v1/ig2/WtyRDX-6zp7WaU0E_h2oed0mJNh0nnc7qutwhUdQhRqlfJTEtl0y9DhKZ8yiEjHYPZkmhl5N_8EZdqKyHIjEf9Ys.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&cs=640x0');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.08;
+            filter: blur(30px);
+            z-index: 0;
+            animation: floatBg 20s ease-in-out infinite;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(10px, -10px); }
+        }
+
+        /* Splash Screen */
+        .splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+
+        .splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://sun9-60.userapi.com/s/v1/ig2/WtyRDX-6zp7WaU0E_h2oed0mJNh0nnc7qutwhUdQhRqlfJTEtl0y9DhKZ8yiEjHYPZkmhl5N_8EZdqKyHIjEf9Ys.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&cs=640x0');
+            background-size: cover;
+            background-position: center;
+            filter: blur(0px);
+            animation: sharpen 2.5s ease-out;
+            opacity: 0.6;
+        }
+
+        @keyframes sharpen {
+            0% { filter: blur(20px); opacity: 0; }
+            100% { filter: blur(0px); opacity: 0.6; }
+        }
+
+        .splash-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .splash-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .splash-logo {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.5); }
+            50% { text-shadow: 0 0 50px rgba(212, 175, 55, 0.8); }
+        }
+
+        /* Onboarding */
+        .onboarding {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 40px 20px;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 100px);
+        }
+
+        .onboarding.active {
+            display: flex;
+        }
+
+        .onboarding-content {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .onboarding-text {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #ffffff;
+            margin-bottom: 40px;
+            min-height: 120px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            text-align: left;
+            word-wrap: break-word;
+            white-space: normal;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .typewriter {
+            overflow: visible;
+            border-right: 2px solid rgba(212, 175, 55, 0.8);
+            white-space: normal;
+            word-wrap: break-word;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: rgba(212, 175, 55, 0.8); }
+            51%, 100% { border-color: transparent; }
+        }
+
+        .onboarding-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .onboarding-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .onboarding-input:focus {
+            border-color: rgba(212, 175, 55, 0.8);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .onboarding-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-primary {
+            border-color: rgba(212, 175, 55, 0.8);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-glass {
+            padding: 16px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glass:hover::before {
+            left: 100%;
+        }
+
+        .btn-glass:active {
+            transform: scale(0.95);
+        }
+
+        /* Main App */
+        .app {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            overflow: hidden;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+        }
+
+        /* Pages Container */
+        .pages-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 30px 20px;
+            padding-bottom: calc(env(safe-area-inset-bottom) + 120px);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .page.prev {
+            transform: translateX(-100%);
+        }
+
+        /* Home Page */
+        .home-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .home-title {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .home-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Glass Blocks */
+        .glass-blocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .glass-block {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .glass-block:nth-child(1) { animation-delay: 0.1s; }
+        .glass-block:nth-child(2) { animation-delay: 0.2s; }
+        .glass-block:nth-child(3) { animation-delay: 0.3s; }
+        .glass-block:nth-child(4) { animation-delay: 0.4s; }
+
+        .glass-block::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .glass-block:hover::before {
+            opacity: 1;
+            animation: lightSweep 2s ease-in-out infinite;
+        }
+
+        @keyframes lightSweep {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        .glass-block:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .glass-block:active {
+            transform: translateY(-4px) scale(0.98);
+        }
+
+        .glass-block-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .glass-block-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Cases Page */
+        .cases-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .case-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .case-card:nth-child(1) { animation-delay: 0.1s; }
+        .case-card:nth-child(2) { animation-delay: 0.2s; }
+        .case-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://sun9-60.userapi.com/s/v1/ig2/WtyRDX-6zp7WaU0E_h2oed0mJNh0nnc7qutwhUdQhRqlfJTEtl0y9DhKZ8yiEjHYPZkmhl5N_8EZdqKyHIjEf9Ys.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&cs=640x0');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            filter: blur(20px);
+            z-index: 0;
+        }
+
+        .case-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .case-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .case-card-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .case-card-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Case Detail Page */
+        .case-detail-header {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .case-detail-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .case-detail-desc {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        /* Screenshots Block */
+        .screenshots-container {
+            margin: 40px 0;
+            position: relative;
+            border-radius: 24px;
+            overflow: visible;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+            padding: 20px;
+        }
+
+        .screenshots-container:has(.case-demo-container) {
+            padding: 20px;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        .screenshots-container:has(.case-demo-container)::before {
+            display: none;
+        }
+
+        .screenshots-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://sun9-60.userapi.com/s/v1/ig2/WtyRDX-6zp7WaU0E_h2oed0mJNh0nnc7qutwhUdQhRqlfJTEtl0y9DhKZ8yiEjHYPZkmhl5N_8EZdqKyHIjEf9Ys.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&cs=640x0');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            filter: blur(30px);
+            z-index: 0;
+        }
+
+        .screenshots-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .screenshots-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screenshot-item {
+            min-width: 100%;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Demo iframe в блоке кейса - выглядит как реальное Telegram приложение */
+        .case-demo-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000000;
+            touch-action: none;
+            -webkit-overflow-scrolling: touch;
+            margin: 0 auto;
+        }
+
+        .case-demo-iframe {
+            width: 133.33%;
+            height: 133.33%;
+            border: none;
+            background: #000000;
+            pointer-events: auto !important;
+            touch-action: pan-x pan-y pinch-zoom !important;
+            -webkit-overflow-scrolling: touch;
+            transform: scale(0.75);
+            transform-origin: top center;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            margin-left: -66.67%;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .case-demo-container {
+                height: 550px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .case-demo-container {
+                height: 500px;
+            }
+        }
+
+        .screenshot-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 2px dashed rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 16px;
+        }
+
+        .screenshots-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .screenshots-nav:hover {
+            background: rgba(0, 0, 0, 0.9);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .screenshots-nav.prev {
+            left: 16px;
+        }
+
+        .screenshots-nav.next {
+            right: 16px;
+        }
+
+        .screenshots-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: rgba(212, 175, 55, 0.8);
+            width: 24px;
+            border-radius: 3px;
+        }
+
+        /* Demo Overlay */
+        .demo-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px;
+            padding-top: calc(env(safe-area-inset-top) + 20px);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .demo-overlay.active {
+            display: flex;
+        }
+
+        .demo-container {
+            width: 100%;
+            max-width: 600px;
+            height: 100%;
+            max-height: 800px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(212, 175, 55, 0.3);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .demo-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .demo-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .demo-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .demo-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .demo-content {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .demo-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000000;
+        }
+
+        .demo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .demo-fallback-text {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Price Cards */
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .price-card:nth-child(1) { animation-delay: 0.1s; }
+        .price-card:nth-child(2) { animation-delay: 0.2s; }
+        .price-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .price-card-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .price-card-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .price-card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: rgba(212, 175, 55, 0.9);
+            margin-bottom: 24px;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            padding-bottom: env(safe-area-inset-bottom);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.85) 60%, transparent 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            z-index: 1000;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Scrollbar */
+        .page::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .page::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .page::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .home-title {
+                font-size: 32px;
+            }
+
+            .glass-blocks {
+                grid-template-columns: 1fr;
+            }
+
+            .price-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Voice UI Placeholder (готово для будущего использования) */
+        .voice-ui {
+            display: none;
+        }
+
+        .voice-ui.active {
+            display: block;
+        }
+
+        .mic-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 20px auto;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-image"></div>
+
+    <!-- Splash Screen -->
+    <div class="splash" id="splash">
+        <div class="splash-image"></div>
+        <div class="splash-glass"></div>
+        <div class="splash-content">
+            <div class="splash-logo">FOLLENSHAID TEAM</div>
+        </div>
+    </div>
+
+    <!-- Onboarding -->
+    <div class="onboarding" id="onboarding">
+        <div class="onboarding-content">
+            <div class="onboarding-text" id="onboardingText"></div>
+            <div class="onboarding-actions" id="onboardingActions" style="display: none;">
+                <button class="btn-glass" id="onboardingYesBtn">Да</button>
+                <button class="btn-glass" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="app" style="display: none;">
+        <div class="pages-container">
+            <!-- Home Page -->
+            <div class="page active" id="homePage">
+                <div class="home-header">
+            <h1 class="home-title">FOLLENSHAID TEAM</h1>
+            <p class="home-subtitle">Запускаем бизнес в Telegram</p>
+                </div>
+                <div class="glass-blocks">
+                    <div class="glass-block" onclick="navigateTo('cases')">
+                        <div class="glass-block-title">Кейсы</div>
+                        <div class="glass-block-desc">Наши проекты и решения</div>
+                    </div>
+                    <div class="glass-block" onclick="navigateTo('price')">
+                        <div class="glass-block-title">Прайс</div>
+                        <div class="glass-block-desc">Стоимость разработки</div>
+                    </div>
+                    <div class="glass-block" onclick="navigateTo('about')">
+                        <div class="glass-block-title">О проекте</div>
+                        <div class="glass-block-desc">О команде FOLLENSHAID</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cases Page -->
+            <div class="page" id="casesPage">
+                <h2 class="home-title" style="margin-bottom: 30px;">Кейсы</h2>
+                <div class="cases-list" id="casesList"></div>
+            </div>
+
+            <!-- Case Detail Page -->
+            <div class="page" id="caseDetailPage">
+                <div id="caseDetailContent"></div>
+            </div>
+
+            <!-- Price Page -->
+            <div class="page" id="pricePage">
+                <h2 class="home-title" style="margin-bottom: 30px;">Прайс</h2>
+                <div class="price-cards" id="priceCards"></div>
+            </div>
+
+            <!-- About Page -->
+            <div class="page" id="aboutPage">
+                <div class="home-header">
+                    <h1 class="home-title">FOLLENSHAID TEAM</h1>
+                    <p class="home-subtitle" style="text-align: left; max-width: 700px; margin: 0 auto; font-size: 16px; line-height: 1.8;">
+                        Мы — Арсений и Тимур.<br>
+                        Два обычных пацана из провинции, которые полтора года назад просто начали делать то, что им по-настоящему интересно.<br><br>
+                        Сначала всё было для себя. Мы разбирались, пробовали, переделывали, ошибались. Были проекты, которые не взлетели. Были идеи, которые пришлось закрыть. Но каждый такой этап только добавлял опыта и понимания, как нужно делать правильно.<br><br>
+                        Со временем стало ясно: мы можем делать это не хуже, чем студии с громкими именами.<br>
+                        Только без заоблачных чеков и лишнего пафоса.<br><br>
+                        Так появился FOLLENSHAID TEAM.<br><br>
+                        Сейчас мы занимаемся разработкой мини-приложений для Telegram под заказ. Делаем продуманную архитектуру, аккуратный интерфейс и уделяем внимание деталям. Нам важно не просто «сдать проект», а сделать продукт, которым клиент будет пользоваться и гордиться.<br><br>
+                        Мы не ставим космические цены, но и не работаем «на поток».<br>
+                        Каждый проект для нас — это личная ответственность.<br><br>
+                        Мы выросли на практике. И продолжаем расти с каждым новым кейсом.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <button class="nav-btn" onclick="navigateTo('home')">Главная</button>
+            <button class="nav-btn" onclick="navigateTo('cases')">Кейсы</button>
+            <button class="nav-btn" onclick="navigateTo('price')">Прайс</button>
+        </div>
+    </div>
+
+    <!-- Demo Overlay -->
+    <div class="demo-overlay" id="demoOverlay">
+        <div class="demo-container">
+            <div class="demo-header">
+                <div class="demo-title" id="demoTitle">Демо</div>
+                <button class="demo-close" onclick="closeDemo()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="demo-content" id="demoContent">
+                <div class="demo-fallback">
+                    <div class="demo-fallback-text">
+                        Демо-режим будет доступен после настройки<br>
+                        Для просмотра полной версии используйте кнопку ниже
+                    </div>
+                    <button class="btn-glass" onclick="openFullApp()">Открыть полную версию</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные
+        const casesData = [
+            {
+                id: 1,
+                title: "Вейп барахолка",
+                description: "Структурирует заказы, упрощает продажу товара, повышает лояльность пользователей",
+                screenshots: [],
+                demoUrl: "https://ernhgnerb.vercel.app/",
+                appUrl: "https://t.me/your_bot/app"
+            },
+            {
+                id: 2,
+                title: "Пример кейса 2",
+                description: "Еще один пример проекта с подробным описанием.",
+                screenshots: [],
+                demoUrl: "",
+                appUrl: "https://t.me/your_bot/app"
+            }
+        ];
+
+        const priceData = [
+            {
+                title: "Базовый",
+                description: "Минимальный функционал для старта",
+                price: "от 100 000 ₽"
+            },
+            {
+                title: "Стандарт",
+                description: "Полнофункциональное решение",
+                price: "от 200 000 ₽"
+            },
+            {
+                title: "Премиум",
+                description: "Индивидуальная разработка с расширенными возможностями",
+                price: "от 300 000 ₽"
+            }
+        ];
+
+        // Инициализация Telegram WebApp
+        let tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+            tg.enableClosingConfirmation();
+            
+            // BackButton
+            tg.BackButton.onClick(() => {
+                if (currentPage !== 'home') {
+                    navigateTo('home');
+                }
+            });
+        }
+
+        // Состояние
+        let currentPage = 'home';
+        let currentCase = null;
+        let screenshotIndex = {};
+
+        // Проверка onboarding
+        function checkOnboarding() {
+            const onboardingShown = localStorage.getItem('follenshaid_onboarding_shown');
+            if (!onboardingShown) {
+                showOnboarding();
+            } else {
+                showApp();
+            }
+        }
+
+        // Показать onboarding
+        function showOnboarding() {
+            const onboarding = document.getElementById('onboarding');
+            const textEl = document.getElementById('onboardingText');
+            const actionsEl = document.getElementById('onboardingActions');
+            const yesBtn = document.getElementById('onboardingYesBtn');
+            
+            onboarding.classList.add('active');
+            yesBtn.classList.add('btn-primary');
+            
+            let currentStep = 0;
+            let userAge = null;
+            let userLocation = null;
+            let userBusiness = null;
+            let typeTimer = null;
+            
+            const steps = [
+                {
+                    texts: [
+                        "Мы — Арсений и Тимур.",
+                        "Полтора года назад мы просто начали делать мини-приложения для Telegram.",
+                        "Без команды. Без бюджета. Только интерес и ноутбук.",
+                        "Когда мы начинали, нам было по 17.",
+                        "А тебе сколько лет?"
+                    ],
+                    showInput: true,
+                    inputPlaceholder: "Напиши свой возраст",
+                    onInput: (value) => {
+                        userAge = parseInt(value) || null;
+                        if (userAge) {
+                            nextStep();
+                        }
+                    }
+                },
+                {
+                    getTexts: () => {
+                        if (userAge && userAge <= 20) {
+                            return [
+                                `${userAge}? Ничего себе 🔥`,
+                                "Нам было по 17, когда мы запустили первые проекты.",
+                                "Без опыта. С кучей ошибок. Но с огромным желанием расти."
+                            ];
+                        } else {
+                            return [
+                                userAge ? `${userAge}? Отлично.` : "Хорошо.",
+                                "Нам было по 17, когда мы запустили первые проекты.",
+                                "Без опыта. С кучей ошибок. Но с огромным желанием расти."
+                            ];
+                        }
+                    },
+                    showInput: false,
+                    delay: 1500
+                },
+                {
+                    texts: [
+                        "Мы не из столицы. Мы из обычной провинции.",
+                        "Где нет больших IT-тусовок и «нужных связей».",
+                        "Ты из столицы или из провинции?"
+                    ],
+                    showInput: true,
+                    inputPlaceholder: "Столица или провинция?",
+                    onInput: (value) => {
+                        const lower = value.toLowerCase();
+                        if (lower.includes('столиц') || lower.includes('москв') || lower.includes('спб')) {
+                            userLocation = 'capital';
+                        } else if (lower.includes('провинц') || lower.includes('регион')) {
+                            userLocation = 'province';
+                        } else {
+                            userLocation = 'other';
+                        }
+                        nextStep();
+                    }
+                },
+                {
+                    getTexts: () => {
+                        if (userLocation === 'province') {
+                            return [
+                                "Круто. Значит ты понимаешь, каково это — строить что-то без громкой среды вокруг.",
+                                "Мы тоже начинали в месте, где всё нужно было доказывать делом."
+                            ];
+                        } else if (userLocation === 'capital') {
+                            return [
+                                "Отличная точка старта. Там больше возможностей — но и больше конкуренции.",
+                                "Главное — использовать среду, а не раствориться в ней."
+                            ];
+                        } else {
+                            return [
+                                "Понятно. В любом случае, важно не место, а подход."
+                            ];
+                        }
+                    },
+                    showInput: false,
+                    delay: 2000
+                },
+                {
+                    texts: [
+                        "Мы сделали проекты, которые не взлетели. Закрывали идеи. Переделывали всё с нуля.",
+                        "Но именно это дало нам опыт, который не купишь на курсах.",
+                        "Сейчас мы создаём мини-приложения под заказ.",
+                        "Не поток. Не шаблон. Каждый проект — личная ответственность.",
+                        "Но самое главное — мы всегда задаём один вопрос.",
+                        "Ты хочешь просто зарабатывать…",
+                        "или реально строить свой бизнес?"
+                    ],
+                    showInput: true,
+                    inputPlaceholder: "Твой ответ",
+                    onInput: (value) => {
+                        const lower = value.toLowerCase();
+                        if (lower.includes('бизнес') || lower.includes('строить') || lower.includes('развивать')) {
+                            userBusiness = 'business';
+                        } else {
+                            userBusiness = 'other';
+                        }
+                        nextStep();
+                    }
+                },
+                {
+                    getTexts: () => {
+                        if (userBusiness === 'business') {
+                            return [
+                                "Вот это уже уровень.",
+                                "Тогда тебе важно не просто приложение, а инструмент роста.",
+                                "И с этим мы как раз умеем работать."
+                            ];
+                        } else {
+                            return [
+                                "Это честный ответ.",
+                                "Мы тоже когда-то не знали.",
+                                "Но всё изменилось, когда начали относиться к этому как к системе, а не как к попытке."
+                            ];
+                        }
+                    },
+                    showInput: false,
+                    delay: 2000
+                }
+            ];
+            
+            function playTypeSound() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.frequency.value = 800;
+                    gain.gain.value = 0.08;
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.03);
+                } catch (e) {
+                    // тихо игнорируем, если аудио недоступно
+                }
+            }
+            
+            function typeText(text, callback) {
+                if (typeTimer) clearInterval(typeTimer);
+                textEl.textContent = '';
+                textEl.classList.add('typewriter');
+                let i = 0;
+                typeTimer = setInterval(() => {
+                    if (i < text.length) {
+                        textEl.textContent += text.charAt(i);
+                        playTypeSound();
+                        i++;
+                    } else {
+                        clearInterval(typeTimer);
+                        textEl.classList.remove('typewriter');
+                        if (callback) setTimeout(callback, 800);
+                    }
+                }, 40);
+            }
+            
+            function showStep(stepIndex) {
+                if (stepIndex >= steps.length) {
+                    skipOnboarding();
+                    return;
+                }
+                
+                const step = steps[stepIndex];
+                const texts = step.getTexts ? step.getTexts() : step.texts;
+                let textIndex = 0;
+                
+                function showNextText() {
+                    if (textIndex < texts.length) {
+                        typeText(texts[textIndex], () => {
+                            textIndex++;
+                            if (textIndex < texts.length) {
+                                showNextText();
+                            } else {
+                                if (step.showInput) {
+                                    showInput(step);
+                                } else {
+                                    setTimeout(() => {
+                                        nextStep();
+                                    }, step.delay || 1000);
+                                }
+                            }
+                        });
+                    }
+                }
+                
+                showNextText();
+            }
+            
+            function showInput(step) {
+                actionsEl.innerHTML = '';
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'onboarding-input';
+                input.placeholder = step.inputPlaceholder || 'Твой ответ';
+                input.autofocus = true;
+                
+                const submitBtn = document.createElement('button');
+                submitBtn.className = 'btn-glass btn-primary';
+                submitBtn.textContent = 'Отправить';
+                
+                function handleSubmit() {
+                    const value = input.value.trim();
+                    if (value) {
+                        if (step.onInput) {
+                            step.onInput(value);
+                        } else {
+                            nextStep();
+                        }
+                    }
+                }
+                
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        handleSubmit();
+                    }
+                });
+                
+                submitBtn.onclick = handleSubmit;
+                
+                actionsEl.appendChild(input);
+                actionsEl.appendChild(submitBtn);
+                actionsEl.style.display = 'flex';
+                actionsEl.style.flexDirection = 'column';
+                actionsEl.style.alignItems = 'center';
+                
+                setTimeout(() => input.focus(), 100);
+            }
+            
+            function nextStep() {
+                currentStep++;
+                actionsEl.innerHTML = '';
+                actionsEl.style.display = 'none';
+                showStep(currentStep);
+            }
+            
+            // Стартуем с вопроса "Хотите узнать больше?"
+            const introTexts = [
+                "Привет! Мы — FOLLENSHAID TEAM.",
+                "Создаем мини-приложения для Telegram.",
+                "Хотите узнать больше?"
+            ];
+            
+            let introIndex = 0;
+            function showIntro() {
+                if (introIndex < introTexts.length) {
+                    typeText(introTexts[introIndex], () => {
+                        introIndex++;
+                        if (introIndex < introTexts.length) {
+                            showIntro();
+                        } else {
+                            actionsEl.innerHTML = `
+                                <button class="btn-glass btn-primary" id="onboardingYesBtn">Да</button>
+                                <button class="btn-glass" onclick="skipOnboarding()">Пропустить</button>
+                            `;
+                            actionsEl.style.display = 'flex';
+                            actionsEl.style.flexDirection = 'row';
+                            const yesBtn = document.getElementById('onboardingYesBtn');
+                            yesBtn.classList.add('btn-primary');
+                            yesBtn.onclick = () => {
+                                actionsEl.style.display = 'none';
+                                currentStep = 0;
+                                showStep(0);
+                            };
+                        }
+                    });
+                }
+            }
+            
+            showIntro();
+        }
+
+        // Пропустить onboarding
+        function skipOnboarding() {
+            localStorage.setItem('follenshaid_onboarding_shown', 'true');
+            document.getElementById('onboarding').classList.remove('active');
+            showApp();
+        }
+
+        // Показать приложение
+        function showApp() {
+            document.getElementById('app').style.display = 'block';
+            navigateTo('home');
+        }
+
+        // Навигация
+        function navigateTo(page) {
+            const pages = {
+                'home': document.getElementById('homePage'),
+                'cases': document.getElementById('casesPage'),
+                'caseDetail': document.getElementById('caseDetailPage'),
+                'price': document.getElementById('pricePage'),
+                'about': document.getElementById('aboutPage'),
+            };
+            
+            Object.values(pages).forEach(p => {
+                if (p) {
+                    p.classList.remove('active');
+                    if (p !== pages[page]) {
+                        p.classList.add('prev');
+                    }
+                }
+            });
+            
+            if (pages[page]) {
+                setTimeout(() => {
+                    pages[page].classList.add('active');
+                    pages[page].classList.remove('prev');
+                    currentPage = page;
+                    
+                    if (tg?.BackButton) {
+                        if (page === 'home') {
+                            tg.BackButton.hide();
+                        } else {
+                            tg.BackButton.show();
+                        }
+                    }
+                }, 10);
+            }
+            
+            // Загрузка контента
+            if (page === 'cases') {
+                loadCases();
+            } else if (page === 'price') {
+                loadPrices();
+            }
+        }
+
+        // Загрузка кейсов
+        function loadCases() {
+            const container = document.getElementById('casesList');
+            container.innerHTML = '';
+            
+            casesData.forEach((caseItem, index) => {
+                const card = document.createElement('div');
+                card.className = 'case-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => showCaseDetail(caseItem.id);
+                
+                card.innerHTML = `
+                    <div class="case-card-content">
+                        <div class="case-card-title">${caseItem.title}</div>
+                        <div class="case-card-desc">${caseItem.description}</div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Показать детали кейса
+        function showCaseDetail(caseId) {
+            const caseItem = casesData.find(c => c.id === caseId);
+            if (!caseItem) return;
+            
+            currentCase = caseItem;
+            screenshotIndex[caseId] = 0;
+            
+            const content = document.getElementById('caseDetailContent');
+            
+            // Если есть demoUrl, показываем демо вместо скриншотов
+            const demoBlock = caseItem.demoUrl ? `
+                <div class="screenshots-container">
+                    <div class="case-demo-container" id="demoContainer-${caseId}">
+                        <iframe 
+                            id="demoIframe-${caseId}"
+                            class="case-demo-iframe" 
+                            src="${caseItem.demoUrl}?embed=true&viewport=fit" 
+                            allow="fullscreen; camera; microphone; geolocation; payment"
+                            allowfullscreen
+                            loading="eager"
+                            scrolling="yes"
+                            frameborder="0"
+                            style="pointer-events: auto !important; touch-action: pan-x pan-y pinch-zoom !important; border: none !important;">
+                        </iframe>
+                    </div>
+                </div>
+            ` : `
+                <div class="screenshots-container">
+                    <div class="screenshots-slider">
+                        <div class="screenshots-track" data-case="${caseId}">
+                            ${caseItem.screenshots.length > 0 
+                                ? caseItem.screenshots.map(url => `
+                                    <div class="screenshot-item">
+                                        <img src="${url}" alt="Screenshot" style="max-width: 100%; height: auto; border-radius: 12px;">
+                                    </div>
+                                `).join('')
+                                : `
+                                    <div class="screenshot-item">
+                                        <div class="screenshot-placeholder">Скриншоты проекта</div>
+                                    </div>
+                                `
+                            }
+                        </div>
+                    </div>
+                    ${caseItem.screenshots.length > 1 ? `
+                        <button class="screenshots-nav prev" onclick="prevScreenshot(${caseId})">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <button class="screenshots-nav next" onclick="nextScreenshot(${caseId})">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                        <div class="screenshots-dots" id="dots-${caseId}"></div>
+                    ` : ''}
+                </div>
+            `;
+            
+            content.innerHTML = `
+                <div class="case-detail-header">
+                    <h2 class="case-detail-title">${caseItem.title}</h2>
+                    <p class="case-detail-desc">${caseItem.description}</p>
+                </div>
+                
+                ${demoBlock}
+            `;
+            
+            if (caseItem.screenshots.length > 1 && !caseItem.demoUrl) {
+                createDots(caseId, caseItem.screenshots.length);
+            }
+            
+            // Настройка интерактивности демо
+            if (caseItem.demoUrl) {
+                setTimeout(() => {
+                    const container = document.getElementById(`demoContainer-${caseId}`);
+                    const iframe = document.getElementById(`demoIframe-${caseId}`);
+                    
+                    if (container && iframe) {
+                        // Предотвращаем случайные свайпы страницы при взаимодействии с iframe
+                        container.addEventListener('touchstart', (e) => {
+                            e.stopPropagation();
+                        }, { passive: false });
+                        
+                        container.addEventListener('touchmove', (e) => {
+                            e.stopPropagation();
+                        }, { passive: false });
+                        
+                        container.addEventListener('touchend', (e) => {
+                            e.stopPropagation();
+                        }, { passive: false });
+                        
+                        // Разрешаем все взаимодействия внутри iframe
+                        container.style.pointerEvents = 'auto';
+                        container.style.touchAction = 'none';
+                        
+                        // Убеждаемся, что iframe может получать все события
+                        iframe.style.pointerEvents = 'auto';
+                        iframe.style.touchAction = 'pan-x pan-y pinch-zoom';
+                        
+                        // Настраиваем правильный viewport для приложения внутри iframe
+                        const containerWidth = container.offsetWidth;
+                        const containerHeight = container.offsetHeight;
+                        
+                        // Отправляем размеры viewport в iframe через postMessage
+                        iframe.addEventListener('load', () => {
+                            try {
+                                iframe.contentWindow.postMessage({
+                                    type: 'setViewport',
+                                    width: containerWidth,
+                                    height: containerHeight,
+                                    devicePixelRatio: window.devicePixelRatio || 1
+                                }, '*');
+                            } catch (e) {
+                                // Игнорируем ошибки CORS
+                            }
+                        });
+                        
+                        // Убеждаемся, что масштабирование отключено
+                        iframe.style.zoom = '1';
+                        iframe.style.transform = 'scale(1)';
+                        iframe.style.width = '100%';
+                        iframe.style.height = '100%';
+                    }
+                }, 300);
+            }
+            
+            navigateTo('caseDetail');
+        }
+
+        // Навигация по скриншотам
+        function prevScreenshot(caseId) {
+            const caseItem = casesData.find(c => c.id === caseId);
+            if (!caseItem || caseItem.screenshots.length <= 1) return;
+            
+            if (!screenshotIndex[caseId]) screenshotIndex[caseId] = 0;
+            screenshotIndex[caseId] = screenshotIndex[caseId] > 0 ? screenshotIndex[caseId] - 1 : caseItem.screenshots.length - 1;
+            updateScreenshotSlider(caseId);
+        }
+
+        function nextScreenshot(caseId) {
+            const caseItem = casesData.find(c => c.id === caseId);
+            if (!caseItem || caseItem.screenshots.length <= 1) return;
+            
+            if (!screenshotIndex[caseId]) screenshotIndex[caseId] = 0;
+            screenshotIndex[caseId] = screenshotIndex[caseId] < caseItem.screenshots.length - 1 ? screenshotIndex[caseId] + 1 : 0;
+            updateScreenshotSlider(caseId);
+        }
+
+        function updateScreenshotSlider(caseId) {
+            const track = document.querySelector(`[data-case="${caseId}"]`);
+            const dots = document.querySelectorAll(`#dots-${caseId} .dot`);
+            
+            if (track) {
+                track.style.transform = `translateX(-${screenshotIndex[caseId] * 100}%)`;
+            }
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === screenshotIndex[caseId]);
+            });
+        }
+
+        function createDots(caseId, count) {
+            const container = document.getElementById(`dots-${caseId}`);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => {
+                    screenshotIndex[caseId] = i;
+                    updateScreenshotSlider(caseId);
+                };
+                container.appendChild(dot);
+            }
+        }
+
+        // Загрузка прайсов
+        function loadPrices() {
+            const container = document.getElementById('priceCards');
+            container.innerHTML = '';
+            
+            priceData.forEach((price, index) => {
+                const card = document.createElement('div');
+                card.className = 'price-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="price-card-title">${price.title}</div>
+                    <div class="price-card-desc">${price.description}</div>
+                    <div class="price-card-value">${price.price}</div>
+                    <button class="btn-glass" style="width: 100%;">Заказать</button>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Открыть демо
+        function openDemo(url, title) {
+            const overlay = document.getElementById('demoOverlay');
+            const titleEl = document.getElementById('demoTitle');
+            const contentEl = document.getElementById('demoContent');
+            
+            titleEl.textContent = title;
+            
+            // Попытка загрузить через iframe
+            if (url) {
+                contentEl.innerHTML = `<iframe class="demo-iframe" src="${url}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+            } else {
+                contentEl.innerHTML = `
+                    <div class="demo-fallback">
+                        <div class="demo-fallback-text">
+                            Демо-режим будет доступен после настройки<br>
+                            Для просмотра полной версии используйте кнопку ниже
+                        </div>
+                        <button class="btn-glass" onclick="openFullApp()">Открыть полную версию</button>
+                    </div>
+                `;
+            }
+            
+            overlay.classList.add('active');
+        }
+
+        // Закрыть демо
+        function closeDemo() {
+            document.getElementById('demoOverlay').classList.remove('active');
+        }
+
+        // Открыть полное приложение
+        function openFullApp() {
+            if (currentCase && currentCase.appUrl) {
+                window.open(currentCase.appUrl, '_blank');
+            } else {
+                // Fallback
+                if (tg) {
+                    tg.openLink('https://t.me/your_bot');
+                }
+            }
+        }
+
+        // Инициализация
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash').classList.add('hidden');
+                setTimeout(() => {
+                    checkOnboarding();
+                }, 800);
+            }, 2500);
+        });
+
+        // Voice UI готовность (для будущего использования)
+        // TODO: Добавить Web Speech API
+        // TODO: Добавить Text-to-Speech
+        // TODO: Добавить Speech-to-Text
+        // TODO: Добавить интеграцию с AI backend
+    </script>
+</body>
+</html>
